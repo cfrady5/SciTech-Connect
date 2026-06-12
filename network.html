@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Network — DoW SciTechCONNECT</title>
+  <meta name="description" content="The SciTechCONNECT ecosystem: HBCUs, Tribal Colleges, research universities, and government partners strengthening the national defense research base." />
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-placeholder.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body data-page="network">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header is-top" id="site-header"></header>
+
+  <main id="main">
+    <!-- ================= Hero ================= -->
+    <section class="hero">
+      <div class="container reveal">
+        <span class="hero-badge">Our Network</span>
+        <h1>The SciTechCONNECT Ecosystem.</h1>
+        <p class="hero-sub">By uniting HBCUs, Tribal Colleges, research universities, and government partners, SciTechCONNECT strengthens the national defense research base.</p>
+      </div>
+    </section>
+
+    <!-- ================= Interactive ecosystem map ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Ecosystem Map</span>
+          <h2>Explore the Network.</h2>
+          <p class="lede">Select any node to see what it is, how it connects, and your suggested next step. Placeholder nodes are shown until partner assets are supplied.</p>
+        </div>
+        <div class="ecosystem-wrap reveal">
+          <!-- SVG map rendered by main.js from data.js → networkNodes -->
+          <div class="ecosystem-map" id="ecosystem-map"></div>
+          <!-- Detail panel updates on hover / click / keyboard focus -->
+          <aside class="eco-panel" id="ecosystem-panel" aria-live="polite" aria-label="Selected network node details"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Partner directory (future state) ================= -->
+    <section class="section section--tint" id="directory">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Partner Directory</span>
+          <h2>Find a Partner.</h2>
+          <p class="lede">A searchable directory of HBCU partners, Tribal Colleges, university alliances, and government sponsors. <em>Placeholder profiles shown — the live directory is CMS-backed.</em></p>
+        </div>
+
+        <form class="filter-bar reveal" role="search" aria-label="Search the partner directory" onsubmit="return false;">
+          <input type="search" id="partner-search" placeholder="Search by name, region, or type…" aria-label="Search partners" />
+          <select id="partner-filter" aria-label="Filter by institution type">
+            <option value="">All partner types</option>
+          </select>
+        </form>
+
+        <!-- Rendered from data.js → partnerCards -->
+        <div class="card-grid reveal" id="partner-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================= Join the mission ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <h2>Join the Mission.</h2>
+          <p>Not seeing your institution? Become a partner to give your faculty and students access to SciTechCONNECT resources.</p>
+          <div class="btn-row">
+            <a class="btn btn--light" href="#" data-route="becomePartner">Become a University Partner</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

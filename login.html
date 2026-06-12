@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login / Sign Up — DoW SciTechCONNECT</title>
+  <meta name="description" content="Log in or create a SciTechCONNECT account. Member access coming soon." />
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-placeholder.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body data-page="login">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header is-top" id="site-header"></header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container reveal">
+        <div class="auth-wrap" style="text-align: center;">
+          <span class="hero-badge">Member Access</span>
+          <h1>Welcome Back — or Welcome In.</h1>
+          <p class="hero-sub" style="margin-left: auto; margin-right: auto;">One account connects you to the Learning Hub, the AI Profile Builder, and the SciTechCONNECT community.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="auth-wrap reveal">
+          <div class="auth-card">
+            <h2 style="font-size: 1.4rem;">Member Access</h2>
+            <p class="lede" style="font-size: 1rem; margin-bottom: 24px;">Log in to your account or create a new one to get started.</p>
+
+            <!--
+              AUTHENTICATION INTEGRATION NOTE
+              ================================
+              These are intentionally plain links, not a credential form.
+              Do NOT add a username/password form here — this static page
+              must never collect credentials itself.
+
+              The destination URLs live in assets/js/data.js → ROUTES.login
+              and ROUTES.signup (applied via data-route attributes). Point
+              them at the real auth system when it's ready, e.g.:
+
+                • Wix Members:    the Wix site's member login/signup pages
+                                  (wix-members / wix-members-frontend in Velo)
+                • ARI Pathfinder: the Pathfinder community SSO entry URL
+                • Other IdP:      any hosted login (Auth0, Cognito, etc.)
+
+              If this page is embedded in a Wix iframe, prefer opening the
+              auth flow in the PARENT window:
+                window.parent.postMessage({ type: 'stc:login' }, '*')
+              and have the Wix page listen + call wixMembers.promptLogin().
+            -->
+            <a class="btn btn--primary" href="#" data-route="login">Log In</a>
+            <div class="auth-divider" aria-hidden="true">or</div>
+            <a class="btn btn--secondary" href="#" data-route="signup">Create Account</a>
+
+            <p class="auth-note">Member access coming soon.</p>
+          </div>
+
+          <div style="text-align: center; margin-top: 28px;">
+            <p class="lede" style="font-size: 0.95rem;">Questions about membership? <a class="text-link" href="#" data-route="contact">Contact the team</a> or <a class="text-link" href="#" data-route="officeHours">book office hours</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

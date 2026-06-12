@@ -1,0 +1,228 @@
+/* ==========================================================================
+   DoW SciTechCONNECT — Responsive rules
+   --------------------------------------------------------------------------
+   Target range: 320px → desktop. Pages must stay fluid inside Wix Studio
+   iframe embeds at any width the frame is given.
+   ========================================================================== */
+
+/* ---------- ≤ 1024px: tablets / narrow frames ---------- */
+@media (max-width: 1024px) {
+  .hero--split .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero-network {
+    max-width: 560px;
+  }
+
+  .feature {
+    gap: 36px;
+  }
+
+  .ecosystem-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .eco-panel {
+    position: static;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- ≤ 860px: mobile nav takes over ---------- */
+@media (max-width: 860px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: var(--c-navy-deep);
+    border-bottom: 1px solid rgba(56, 182, 255, 0.18);
+    box-shadow: 0 16px 32px rgba(16, 13, 40, 0.4);
+    padding: 8px 16px 20px;
+    display: none;
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 14px 8px;
+    font-size: 1rem;
+    border-bottom: 1px solid rgba(56, 182, 255, 0.1);
+  }
+
+  .nav-links a::after {
+    display: none;
+  }
+
+  .nav-links li:last-child a {
+    border-bottom: 0;
+  }
+
+  .nav-cta {
+    margin: 12px 8px 0;
+  }
+
+  .nav-cta .btn {
+    width: 100%;
+  }
+
+  /* When the mobile menu is open the header must be solid, even at top */
+  .site-header.menu-open {
+    background: var(--c-navy-deep);
+  }
+}
+
+/* ---------- ≤ 768px: stacked layouts ---------- */
+@media (max-width: 768px) {
+  .section {
+    padding: 52px 0;
+  }
+
+  .hero {
+    padding: calc(var(--nav-height) + 48px) 0 56px;
+  }
+
+  .feature {
+    grid-template-columns: 1fr;
+    padding: 40px 0;
+  }
+
+  /* Keep copy above visual on mobile, even for flipped blocks */
+  .feature--flip .feature-copy {
+    order: 0;
+  }
+
+  /* Roadmap: horizontal subway becomes vertical line */
+  .roadmap {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    max-width: 360px;
+  }
+
+  .roadmap::before {
+    top: 26px;
+    bottom: 26px;
+    left: 25px;
+    right: auto;
+    width: 3px;
+    height: auto;
+    background: linear-gradient(180deg, var(--c-accent), var(--c-steel));
+  }
+
+  .roadmap-stop {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 16px;
+    text-align: left;
+    padding: 0;
+  }
+
+  .roadmap-dot {
+    margin: 0;
+  }
+
+  .roadmap-stop h4 {
+    margin-top: 4px;
+  }
+
+  .roadmap-tags {
+    grid-column: 2;
+  }
+
+  /* Journey phases */
+  .phase {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 40px 0;
+  }
+
+  .phase-marker {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .phase-marker .phase-line {
+    display: none;
+  }
+
+  /* Hero network graphic → stacked card list */
+  .hero-network svg {
+    display: none;
+  }
+
+  .hero-network-list {
+    display: block;
+  }
+
+  /* AI builder mockup stacks vertically */
+  .mockup {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .mockup-flow {
+    flex-direction: row;
+    padding: 16px 4px;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-banner {
+    padding: 40px 24px;
+  }
+
+  .auth-card {
+    padding: 28px 22px;
+  }
+}
+
+/* ---------- ≤ 520px: small phones ---------- */
+@media (max-width: 520px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .btn-row .btn {
+    flex: 1 1 100%;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+  }
+
+  .filter-bar select {
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+
+  .logo-tile {
+    width: 130px;
+    height: 60px;
+    font-size: 0.74rem;
+  }
+}
